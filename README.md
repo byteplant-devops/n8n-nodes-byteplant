@@ -30,6 +30,8 @@ This is an n8n community node. It adds a single **Byteplant** node that connects
 
 [n8n](https://n8n.io/) is a [fair-code licensed](https://docs.n8n.io/reference/license/) workflow automation platform.
 
+> **Upgrading from 0.2.0?** Optional fields (for example City, Postal Code, Country Code for phone, Mode and Timeout) are now under **Additional Fields**. Open each Byteplant node and re-add any you had set.
+
 > **Upgrading from 0.1.x?** Version 0.2.0 replaces the three separate nodes (Byteplant Address Validator, Email Validator and Phone Validator) with one **Byteplant** node. Your existing credentials keep working. In your workflows, replace each old node with the Byteplant node and select the matching resource.
 
 ## Installation

@@ -20,40 +20,49 @@ const properties: INodeProperties[] = [
 		required: true,
 	},
 	{
-		displayName: 'Country Code',
-		name: 'CountryCode',
-		type: 'string',
-		default: '',
-		placeholder: '',
-		description:
-			'Two-letter ISO 3166-1 country code. Optional if the phone number is in international format.',
-	},
-	{
-		displayName: 'Locale',
-		name: 'Locale',
-		type: 'string',
-		default: 'en-US',
-		placeholder: '',
-		description: 'IETF language tag for Geocoding',
-	},
-	{
-		displayName: 'Mode',
-		name: 'Mode',
-		type: 'options',
-		default: 'extensive',
+		displayName: 'Additional Fields',
+		name: 'additionalFields',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
 		options: [
 			{
-				name: 'Extensive',
-				value: 'extensive',
+				displayName: 'Country Code',
+				name: 'CountryCode',
+				type: 'string',
+				default: '',
+				placeholder: '',
+				description:
+					'Two-letter ISO 3166-1 country code. Optional if the phone number is in international format.',
 			},
 			{
-				name: 'Express',
-				value: 'express',
+				displayName: 'Locale',
+				name: 'Locale',
+				type: 'string',
+				default: 'en-US',
+				placeholder: '',
+				description: 'IETF language tag for Geocoding',
 			},
+			{
+				displayName: 'Mode',
+				name: 'Mode',
+				type: 'options',
+				default: 'extensive',
+				options: [
+					{
+						name: 'Extensive',
+						value: 'extensive',
+					},
+					{
+						name: 'Express',
+						value: 'express',
+					},
+				],
+				description: 'Express (static checks only) or extensive (full validation)',
+			},
+			commonFields.Timeout,
 		],
-		description: 'Express (static checks only) or extensive (full validation)',
 	},
-	commonFields.Timeout,
 ];
 
 const displayOptions = {
@@ -66,16 +75,14 @@ const displayOptions = {
 export const description = updateDisplayOptions(displayOptions, properties);
 
 export async function execute(this: IExecuteFunctions, itemIndex: number): Promise<IDataObject> {
+	const additionalFields = this.getNodeParameter('additionalFields', itemIndex, {}) as IDataObject;
 	const options: IHttpRequestOptions = {
 		method: 'GET',
 		baseURL: 'https://api.phone-validator.net',
 		url: '/api/v2/verify',
 		qs: {
-			PhoneNumber: this.getNodeParameter('PhoneNumber', itemIndex, '') as string,
-			CountryCode: this.getNodeParameter('CountryCode', itemIndex, '') as string,
-			Locale: this.getNodeParameter('Locale', itemIndex, '') as string,
-			Mode: this.getNodeParameter('Mode', itemIndex, '') as string,
-			Timeout: this.getNodeParameter('Timeout', itemIndex, 10) as number,
+			PhoneNumber: this.getNodeParameter('PhoneNumber', itemIndex, ''),
+			...additionalFields,
 		},
 		json: true,
 	};

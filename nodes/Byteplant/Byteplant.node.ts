@@ -19,7 +19,7 @@ export class Byteplant implements INodeType {
 			light: 'file:byteplant.png',
 			dark: 'file:byteplant.png',
 		},
-		group: [],
+		group: ['transform'],
 		version: 1,
 		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
 		description: 'Validate email addresses, phone numbers and postal addresses',

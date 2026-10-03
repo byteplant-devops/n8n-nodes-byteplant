@@ -19,7 +19,14 @@ const properties: INodeProperties[] = [
 		description: 'Email address to validate',
 		required: true,
 	},
-	commonFields.Timeout,
+	{
+		displayName: 'Additional Fields',
+		name: 'additionalFields',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
+		options: [commonFields.Timeout],
+	},
 ];
 
 const displayOptions = {
@@ -32,13 +39,14 @@ const displayOptions = {
 export const description = updateDisplayOptions(displayOptions, properties);
 
 export async function execute(this: IExecuteFunctions, itemIndex: number): Promise<IDataObject> {
+	const additionalFields = this.getNodeParameter('additionalFields', itemIndex, {}) as IDataObject;
 	const options: IHttpRequestOptions = {
 		method: 'GET',
 		baseURL: 'https://api.email-validator.net',
 		url: '/api/verify',
 		qs: {
-			EmailAddress: this.getNodeParameter('EmailAddress', itemIndex, '') as string,
-			Timeout: this.getNodeParameter('Timeout', itemIndex, 10) as number,
+			EmailAddress: this.getNodeParameter('EmailAddress', itemIndex, ''),
+			...additionalFields,
 		},
 		json: true,
 	};

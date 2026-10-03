@@ -11,6 +11,7 @@ export const commonFields = {
 		typeOptions: {
 			maxValue: 300,
 			minValue: 5,
+			numberPrecision: 0,
 		},
 	} satisfies INodeProperties,
 };
