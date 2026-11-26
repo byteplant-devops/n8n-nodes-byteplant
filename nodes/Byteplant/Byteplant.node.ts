@@ -8,6 +8,7 @@ import { NodeApiError, NodeConnectionType, NodeOperationError } from 'n8n-workfl
 import * as address from './actions/address-validator';
 import * as email from './actions/email-validator';
 import * as phone from './actions/phone-validator';
+import codexJson from './Byteplant.node.json';
 
 const resources = { address, email, phone };
 
@@ -23,6 +24,11 @@ export class Byteplant implements INodeType {
 		version: 1,
 		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
 		description: 'Validate email addresses, phone numbers and postal addresses',
+		codex: {
+			categories: codexJson.categories,
+			alias: codexJson.alias,
+			resources: codexJson.resources,
+		},
 		defaults: {
 			name: 'Byteplant',
 		},
