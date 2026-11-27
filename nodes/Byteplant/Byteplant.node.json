@@ -2,7 +2,7 @@
 	"node": "n8n-nodes-byteplant.byteplant",
 	"nodeVersion": "1.0",
 	"codexVersion": "1.0",
-	"categories": ["Data & Storage", "Sales", "Marketing", "Utility"],
+	"categories": ["Data & Storage", "Sales", "Marketing & Content", "Utility"],
 	"alias": [
 		"Email Validator",
 		"Phone Validator",
